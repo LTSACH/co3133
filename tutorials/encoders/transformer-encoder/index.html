@@ -1,0 +1,51 @@
+---
+layout: lesson
+title: Transformer encoder
+kicker: Feature encoders
+nav: tutorials
+description: TransformerEncoder adds positions and runs batch-first encoder layers.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/07_transformer_encoder.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/07_transformer_encoder.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/encoders/gru-encoder/
+prev_title: GRU encoder
+next_url: /tutorials/encoders/mamba-encoder/
+next_title: Mamba encoder
+---
+<p>TransformerEncoder reads (B, L, D) and writes a sequence of the same rank. A learned position vector is added before the layers. The teaching width is 64, with 4 heads and 2 layers. The wider lecture setting is 128.</p>
+<p>mask uses 1 for a real position. PyTorch's key padding mask is the opposite, so the module builds it as mask == 0. prepend_cls=True inserts a learned CLS vector and a leading 1 on the mask. Pair that mode with CLSTokenSelection. Mean pooling expects the original sequence, without a CLS prepended.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="658" height="150" viewBox="0 0 658 150" role="img" aria-label="A sequence gains positions and passes through a Transformer encoder">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">sequence</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, L, D)</text>
+<rect class="op" x="175" y="36" width="123" height="78" rx="8"></rect>
+<text class="sym" x="236" y="68" text-anchor="middle">positions</text>
+<text class="sub" x="236" y="90" text-anchor="middle">optional CLS</text>
+<line class="wire" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="344" y="36" width="140" height="78" rx="8"></rect>
+<text class="sym" x="414" y="68" text-anchor="middle">encoder</text>
+<text class="sub" x="414" y="90" text-anchor="middle">4 heads, 2 layers</text>
+<line class="wire" x1="302" y1="75" x2="336" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="530" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="586" y="68" text-anchor="middle">states</text>
+<text class="sub" x="586" y="90" text-anchor="middle">(B, L, D)</text>
+<line class="wire" x1="488" y1="75" x2="522" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>embed_dim must be divisible by the number of heads. A sequence longer than max_len raises an error.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>D</dt><dd>embed_dim. Teaching models use 64.</dd></div>
+<div><dt>max_len</dt><dd>16 for 16 MNIST patches, 80 for the BBC sequences</dd></div>
+</dl>
+<p class="formula">key padding = (mask == 0)</p>
+<h2>Code</h2>
+<p>Dropout on the layer defaults to 0.1. The feed-forward width defaults to 4 times D.</p>
+<pre><code>from co3133.models.encoders import TransformerEncoder
+
+encoder = TransformerEncoder(embed_dim=64, num_heads=4, num_layers=2, max_len=80)
+states = encoder(vectors, mask=mask)</code></pre>
+<p class="callout">Mamba is a different class. This encoder does not import it.</p>

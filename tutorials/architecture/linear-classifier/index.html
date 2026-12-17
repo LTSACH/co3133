@@ -1,0 +1,51 @@
+---
+layout: lesson
+title: Linear classifier
+kicker: Model architecture
+nav: tutorials
+description: "A linear MNIST classifier: flatten, then one linear map to 10 logits."
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/02_linear_classifier.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/02_linear_classifier.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py
+prev_url: /tutorials/architecture/classification-architecture/
+prev_title: Classification architecture
+next_url: /tutorials/architecture/composable-classifier/
+next_title: Composable classifier
+---
+<p>A linear classifier has no hidden layer. For an MNIST image the adapter flattens 1×28×28 into a vector of 784 numbers. The encoder and the aggregation do nothing. The head is one fully connected layer from 784 to 10 logits.</p>
+<p>Ten logits means the task is multi-class. The loss is cross-entropy, and the predicted digit is the index of the largest logit.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="460" height="150" viewBox="0 0 460 150" role="img" aria-label="An image is flattened to 784 features and then mapped to 10 logits">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">image</text>
+<text class="sub" x="72" y="90" text-anchor="middle">1×28×28</text>
+<rect class="op" x="174" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">flatten</text>
+<text class="sub" x="230" y="90" text-anchor="middle">784</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="332" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="388" y="68" text-anchor="middle">linear</text>
+<text class="sub" x="388" y="90" text-anchor="middle">10 logits</text>
+<line class="wire" x1="290" y1="75" x2="324" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Identity stands in for the encoder and the aggregation. They pass the 784-vector through unchanged.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>x</dt><dd>a row of 784 pixel values</dd></div>
+<div><dt>z</dt><dd>10 logits, z = Wx + b</dd></div>
+<div><dt>t</dt><dd>the digit, an integer from 0 to 9</dd></div>
+</dl>
+<p class="formula">predicted = argmax(z)</p>
+<h2>Code</h2>
+<p>The same four slots are filled with PyTorch modules that need no course subclass.</p>
+<pre><code>model = Classifier(
+    adapter=nn.Flatten(start_dim=1),
+    encoder=nn.Identity(),
+    aggregation=nn.Identity(),
+    head=nn.Linear(784, 10),
+)
+loss = nn.CrossEntropyLoss()(model(x), t)</code></pre>
+<p class="callout">Do not put softmax in front of CrossEntropyLoss.</p>

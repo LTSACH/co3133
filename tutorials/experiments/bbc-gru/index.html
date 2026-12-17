@@ -1,0 +1,53 @@
+---
+layout: lesson
+title: BBC News GRU
+kicker: Experiments
+nav: tutorials
+description: The BBC News GRU experiment uses the same embedding and the last valid state.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/08_bbc_news_gru.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/08_bbc_news_gru.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/experiments/bbc-lstm/
+prev_title: BBC News LSTM
+next_url: /tutorials/experiments/bbc-transformer/
+next_title: BBC News Transformer
+---
+<p>The GRU experiment changes one module. Token embedding stays at width 64, aggregation stays LastValidState, and the head still maps to 5 logits. GRUEncoder replaces LSTMEncoder.</p>
+<p>The data arguments stay on the shared BBC protocol. EPOCHS = 1 is the teaching default so a run can finish. It is not a finished training schedule. This page does not copy scores from a run.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="640" height="150" viewBox="0 0 640 150" role="img" aria-label="BBC tokens go through an embedding, a GRU, and the last valid state">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">tokens</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, 80)</text>
+<rect class="op" x="174" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">embed</text>
+<text class="sub" x="230" y="90" text-anchor="middle">64</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="332" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="388" y="68" text-anchor="middle">GRU</text>
+<text class="sub" x="388" y="90" text-anchor="middle">64</text>
+<line class="wire" x1="290" y1="75" x2="324" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="490" y="36" width="134" height="78" rx="8"></rect>
+<text class="sym" x="557" y="68" text-anchor="middle">last state</text>
+<text class="sub" x="557" y="90" text-anchor="middle">5 logits</text>
+<line class="wire" x1="448" y1="75" x2="482" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Only the recurrent cell changes. The loss is still cross-entropy.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>H</dt><dd>hidden size 64</dd></div>
+<div><dt>K</dt><dd>5 categories</dd></div>
+</dl>
+<p class="formula">logits = W h_last + b</p>
+<h2>Code</h2>
+<p>Mask convention is unchanged: 1 is a real token.</p>
+<pre><code>model = Classifier(
+    TokenEmbedding(vocab_size, 64, padding_idx),
+    GRUEncoder(input_size=64, hidden_size=64),
+    LastValidState(),
+    nn.Linear(64, 5),
+)</code></pre>
+<p class="callout">Run the notebook to measure this model. This page does not list a score.</p>

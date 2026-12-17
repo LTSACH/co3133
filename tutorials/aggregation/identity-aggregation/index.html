@@ -1,0 +1,43 @@
+---
+layout: lesson
+title: Identity aggregation
+kicker: Feature aggregation
+nav: tutorials
+description: IdentityAggregation returns its input unchanged.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/01_identity.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/01_identity.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py
+next_url: /tutorials/aggregation/flatten-aggregation/
+next_title: Flatten aggregation
+---
+<p>Identity aggregation is the right slot when the encoder already returned (B, D). The linear classifier and the MLP use it. The head then reads that vector directly.</p>
+<p>It is also what you want when you are not ready to pool, and you want the next module to see the full tensor.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="461" height="150" viewBox="0 0 461 150" role="img" aria-label="A vector passes through identity aggregation unchanged">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">h</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, D)</text>
+<rect class="op" x="174" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">identity</text>
+<text class="sub" x="230" y="90" text-anchor="middle">no change</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="333" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="389" y="68" text-anchor="middle">h</text>
+<text class="sub" x="389" y="90" text-anchor="middle">(B, D)</text>
+<line class="wire" x1="291" y1="75" x2="325" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Nothing is averaged and nothing is dropped.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>D</dt><dd>the feature width the head expects</dd></div>
+</dl>
+<p class="formula">y = x</p>
+<h2>Code</h2>
+<p>nn.Identity() is the same behavior. The course class accepts mask and lengths so the call site stays uniform.</p>
+<pre><code>from co3133.models.aggregation import IdentityAggregation
+
+vector = IdentityAggregation()(features)</code></pre>
+<p class="callout">Do not use identity on a sequence if the head expects one vector. Pool first.</p>

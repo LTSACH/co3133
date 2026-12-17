@@ -1,0 +1,126 @@
+---
+layout: lesson
+title: Multi-class classification
+nav: tutorials
+description: Multi-class classification in CO3133. Softmax makes a probability vector, argmax chooses one class, and CrossEntropyLoss takes logits.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/02_multiclass_classification.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/02_multiclass_classification.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py
+prev_url: /tutorials/fundamentals/binary-classification/
+prev_title: Binary classification
+next_url: /tutorials/fundamentals/multilabel-classification/
+next_title: Multi-label classification
+---
+<h2>Overview</h2>
+<p>Multi-class classification chooses exactly one class out of K classes. Each sample has one label. The classes exclude each other: if one class is correct, the others are not.</p>
+<p>The original MNIST task is this problem. K is 10, and each image is one digit from 0 to 9.</p>
+
+<h2>Diagram</h2>
+<h3>The map</h3>
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg width="640" height="150" viewBox="0 0 640 150" role="img" aria-label="X goes through the head and comes out as probability vector y">
+      <defs>
+        <marker id="ah-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path>
+        </marker>
+      </defs>
+      <rect class="box" x="12" y="36" width="110" height="78" rx="8"></rect>
+      <text class="sym" x="67" y="70" text-anchor="middle">X</text>
+      <text class="sub" x="67" y="94" text-anchor="middle">vector</text>
+      <line class="wire" x1="122" y1="75" x2="176" y2="75" marker-end="url(#ah-map)"></line>
+      <rect class="op" x="180" y="36" width="180" height="78" rx="8"></rect>
+      <text class="sym" x="270" y="68" text-anchor="middle">head</text>
+      <text class="sub" x="270" y="92" text-anchor="middle">FC + softmax</text>
+      <line class="wire" x1="360" y1="75" x2="414" y2="75" marker-end="url(#ah-map)"></line>
+      <rect class="box" x="418" y="36" width="200" height="78" rx="8"></rect>
+      <text class="sym" x="518" y="68" text-anchor="middle">y</text>
+      <text class="sub" x="518" y="92" text-anchor="middle">K probabilities, sum to 1</text>
+    </svg>
+  </div>
+  <figcaption>X is a feature vector. y is a vector of K probabilities. The head maps the vector to a distribution over K classes with a fully connected layer followed by softmax.</figcaption>
+</figure>
+
+<h3>Inference</h3>
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg width="720" height="150" viewBox="0 0 720 150" role="img" aria-label="X goes through the head, and argmax chooses one class">
+      <defs>
+        <marker id="ah-inf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path>
+        </marker>
+      </defs>
+      <rect class="box" x="8" y="36" width="100" height="78" rx="8"></rect>
+      <text class="sym" x="58" y="70" text-anchor="middle">X</text>
+      <text class="sub" x="58" y="94" text-anchor="middle">vector</text>
+      <line class="wire" x1="108" y1="75" x2="148" y2="75" marker-end="url(#ah-inf)"></line>
+      <rect class="op" x="152" y="36" width="150" height="78" rx="8"></rect>
+      <text class="sym" x="227" y="68" text-anchor="middle">head</text>
+      <text class="sub" x="227" y="92" text-anchor="middle">FC + softmax</text>
+      <line class="wire" x1="302" y1="75" x2="342" y2="75" marker-end="url(#ah-inf)"></line>
+      <rect class="op" x="346" y="36" width="170" height="78" rx="8"></rect>
+      <text class="sym" x="431" y="68" text-anchor="middle">decision maker</text>
+      <text class="sub" x="431" y="92" text-anchor="middle">argmax</text>
+      <line class="wire" x1="516" y1="75" x2="556" y2="75" marker-end="url(#ah-inf)"></line>
+      <rect class="box" x="560" y="36" width="148" height="78" rx="8"></rect>
+      <text class="sym" x="634" y="68" text-anchor="middle">predicted</text>
+      <text class="sub" x="634" y="92" text-anchor="middle">one class index</text>
+    </svg>
+  </div>
+  <figcaption>Argmax selects the class with the largest logit. The result is one index, not a vector.</figcaption>
+</figure>
+
+<h3>Training</h3>
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg width="720" height="230" viewBox="0 0 720 230" role="img" aria-label="X goes through the head into cross-entropy. Label t enters the same loss.">
+      <defs>
+        <marker id="ah-train" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path>
+        </marker>
+      </defs>
+      <rect class="box" x="8" y="16" width="100" height="78" rx="8"></rect>
+      <text class="sym" x="58" y="50" text-anchor="middle">X</text>
+      <text class="sub" x="58" y="74" text-anchor="middle">vector</text>
+      <line class="wire" x1="108" y1="55" x2="148" y2="55" marker-end="url(#ah-train)"></line>
+      <rect class="op" x="152" y="16" width="150" height="78" rx="8"></rect>
+      <text class="sym" x="227" y="48" text-anchor="middle">head</text>
+      <text class="sub" x="227" y="72" text-anchor="middle">FC, K logits</text>
+      <line class="wire" x1="302" y1="55" x2="346" y2="55" marker-end="url(#ah-train)"></line>
+      <rect class="op" x="350" y="16" width="180" height="78" rx="8"></rect>
+      <text class="sym" x="440" y="48" text-anchor="middle">loss function</text>
+      <text class="sub" x="440" y="72" text-anchor="middle">cross-entropy</text>
+      <line class="wire" x1="530" y1="55" x2="574" y2="55" marker-end="url(#ah-train)"></line>
+      <rect class="box" x="578" y="16" width="120" height="78" rx="8"></rect>
+      <text class="sym" x="638" y="50" text-anchor="middle">loss</text>
+      <text class="sub" x="638" y="74" text-anchor="middle">a number</text>
+      <rect class="box" x="8" y="140" width="160" height="70" rx="8"></rect>
+      <text class="sym" x="88" y="168" text-anchor="middle">t</text>
+      <text class="sub" x="88" y="190" text-anchor="middle">class index</text>
+      <polyline class="wire" points="168,175 440,175 440,98" marker-end="url(#ah-train)"></polyline>
+    </svg>
+  </div>
+  <figcaption>t is an integer, the index of the correct class. t runs across and then straight into the loss function. The head sends K logits into the same box.</figcaption>
+</figure>
+
+<h2>Math</h2>
+<dl class="symbols">
+  <div><dt>X</dt><dd>feature vector, x ∈ ℝ<sup>d</sup></dd></div>
+  <div><dt>z</dt><dd>K logits, z ∈ ℝ<sup>K</sup></dd></div>
+  <div><dt>y</dt><dd>probability vector. Each y<sub>k</sub> &gt; 0 and the y<sub>k</sub> sum to 1</dd></div>
+  <div><dt>t</dt><dd>true class index, t ∈ {0, …, K − 1}</dd></div>
+  <div><dt>predicted</dt><dd>argmax<sub>k</sub> z<sub>k</sub></dd></div>
+</dl>
+<p class="formula">y<sub>k</sub> = exp(z<sub>k</sub>) / Σ<sub>j</sub> exp(z<sub>j</sub>)</p>
+<p class="formula">ℓ(z, t) = −log y<sub>t</sub></p>
+
+<h2>Code</h2>
+<p>Do not apply softmax before <code>CrossEntropyLoss</code>. The loss computes softmax itself. The label <code>t</code> is an integer, not a one-hot vector.</p>
+<pre><code>import torch
+from torch import nn
+
+head = nn.Linear(d, K)
+logits = head(x)                         # (N, K)
+loss = nn.CrossEntropyLoss()(logits, t)  # t shape (N,), dtype long
+predicted = logits.argmax(dim=-1)</code></pre>
+<p class="callout">In the course package, <code>LinearHead(d, K)</code> returns K logits. <code>multiclass_predictions</code> is this argmax.</p>

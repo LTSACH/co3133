@@ -1,0 +1,48 @@
+---
+layout: lesson
+title: Multi-label head
+kicker: Classification heads
+nav: tutorials
+description: A multi-label head returns one logit per label, and the labels are not exclusive.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/04_multilabel_classification.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/04_multilabel_classification.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/decisions.py
+prev_url: /tutorials/heads/multiclass-head/
+prev_title: Multi-class head
+---
+<p>A multi-label head also returns K logits, but the labels are independent. Several of them may be 1 for the same sample. The loss is BCEWithLogitsLoss, the same loss as the binary head, applied to every label.</p>
+<p>The teaching MNIST labels are three derived bits: even, greater than 4, and equal to 0. They are not the original ten-way MNIST task. multilabel_predictions thresholds each sigmoid at 0.5.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="641" height="150" viewBox="0 0 641 150" role="img" aria-label="Features become K logits and each label is thresholded">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">features</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, D)</text>
+<rect class="op" x="175" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="231" y="68" text-anchor="middle">head</text>
+<text class="sub" x="231" y="90" text-anchor="middle">K logits</text>
+<line class="wire" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="333" y="36" width="134" height="78" rx="8"></rect>
+<text class="sym" x="400" y="68" text-anchor="middle">thresholds</text>
+<text class="sub" x="400" y="90" text-anchor="middle">one per label</text>
+<line class="wire" x1="291" y1="75" x2="325" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="513" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="569" y="68" text-anchor="middle">bits</text>
+<text class="sub" x="569" y="90" text-anchor="middle">(B, K)</text>
+<line class="wire" x1="471" y1="75" x2="505" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>The K decisions do not compete. Their probabilities do not sum to 1.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>t</dt><dd>float 0/1, shape (N, K)</dd></div>
+<div><dt>K</dt><dd>number of labels, 3 in the teaching example</dd></div>
+</dl>
+<p class="formula">predicted_k = 1 if sigmoid(z_k) ≥ 1/2 else 0</p>
+<h2>Code</h2>
+<p>t must be float. The training loop adds a dimension only when a one-dimensional BCE target is missing it.</p>
+<pre><code>logits = LinearHead(D, K)(features)             # (N, K)
+loss = nn.BCEWithLogitsLoss()(logits, t.float())
+predicted = multilabel_predictions(logits, threshold=0.5)</code></pre>
+<p class="callout">Do not use CrossEntropyLoss for these labels. They are not a single class index.</p>

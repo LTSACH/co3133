@@ -46,7 +46,19 @@ description: Sample web tutorials for CO3133. More tutorials are added in the sa
               <p class="lede">{{ item.lede | default: item.summary }}</p>
             </header>
             <div class="tutorial-body">
+              {% if item.lessons %}
+              <ol class="topic-list">
+                {% for topic in item.lessons %}
+                <li>
+                  <a class="topic-title" href="{{ topic.url | relative_url }}">{{ topic.title }}</a>
+                  {% if topic.title_vi %}<p class="vi" lang="vi">{{ topic.title_vi }}</p>{% endif %}
+                  <p>{{ topic.summary }}</p>
+                </li>
+                {% endfor %}
+              </ol>
+              {% else %}
               {{ item.body | markdownify }}
+              {% endif %}
             </div>
           </article>
         {% endfor %}

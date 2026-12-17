@@ -1,0 +1,49 @@
+---
+layout: lesson
+title: MNIST MLP
+kicker: Experiments
+nav: tutorials
+description: The MNIST MLP experiment uses MLPEncoder with hidden width 128.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/02_mnist_mlp.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/02_mnist_mlp.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/experiments/mnist-linear/
+prev_title: MNIST linear
+next_url: /tutorials/experiments/mnist-cnn/
+next_title: MNIST CNN
+---
+<p>The MLP experiment uses the same flattened MNIST vector as the linear model. MLPEncoder maps 784 features through a hidden width of 128. Identity aggregation passes that vector to Linear(128, 10).</p>
+<p>EPOCHS = 1 is the teaching default so a run can finish. It is not a finished training schedule. This page does not copy scores from a run.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="488" height="150" viewBox="0 0 488 150" role="img" aria-label="A flattened MNIST image goes through an MLP and a linear head">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="140" height="78" rx="8"></rect>
+<text class="sym" x="86" y="68" text-anchor="middle">image</text>
+<text class="sub" x="86" y="90" text-anchor="middle">784 after flatten</text>
+<rect class="op" x="202" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="258" y="68" text-anchor="middle">MLP</text>
+<text class="sub" x="258" y="90" text-anchor="middle">hidden 128</text>
+<line class="wire" x1="160" y1="75" x2="194" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="360" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="416" y="68" text-anchor="middle">linear</text>
+<text class="sub" x="416" y="90" text-anchor="middle">10 logits</text>
+<line class="wire" x1="318" y1="75" x2="352" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>The loss, the optimizer, and the one-epoch default match the linear experiment.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>hidden</dt><dd>128</dd></div>
+<div><dt>K</dt><dd>10 digits</dd></div>
+</dl>
+<p class="formula">logits = W2 ReLU(W1 flatten(image))</p>
+<h2>Code</h2>
+<p>The second ReLU is inside the encoder. The head has no activation.</p>
+<pre><code>model = Classifier(
+    nn.Flatten(start_dim=1),
+    MLPEncoder(in_features=784, hidden_dim=128),
+    nn.Identity(),
+    nn.Linear(128, 10),
+)</code></pre>
+<p class="callout">CrossEntropyLoss still receives logits, not the ReLU output of a head.</p>

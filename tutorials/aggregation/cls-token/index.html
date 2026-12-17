@@ -1,0 +1,45 @@
+---
+layout: lesson
+title: CLS token
+kicker: Feature aggregation
+nav: tutorials
+description: CLSTokenSelection reads the first position of a sequence.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/06_cls_token.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/06_cls_token.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py
+prev_url: /tutorials/aggregation/last-valid-state/
+prev_title: Last valid state
+next_url: /tutorials/aggregation/attention-pooling/
+next_title: Attention pooling
+---
+<p>CLSTokenSelection returns x[:, 0]. It does not create the CLS vector. TransformerEncoder(prepend_cls=True) inserts that vector and adds a leading 1 to the mask before the encoder layers.</p>
+<p>The intended pair is prepend_cls=True with this aggregation. Mean pooling with the original, shorter mask does not match a sequence that grew by one position.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="502" height="150" viewBox="0 0 502 150" role="img" aria-label="The first position of a sequence is selected as the CLS vector">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="154" height="78" rx="8"></rect>
+<text class="sym" x="93" y="68" text-anchor="middle">CLS + tokens</text>
+<text class="sub" x="93" y="90" text-anchor="middle">(B, 1+L, D)</text>
+<rect class="op" x="216" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="272" y="68" text-anchor="middle">index 0</text>
+<text class="sub" x="272" y="90" text-anchor="middle">select</text>
+<line class="wire" x1="174" y1="75" x2="208" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="374" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="430" y="68" text-anchor="middle">vector</text>
+<text class="sub" x="430" y="90" text-anchor="middle">(B, D)</text>
+<line class="wire" x1="332" y1="75" x2="366" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>If nothing was prepended, index 0 is just the first token, not a summary.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>index 0</dt><dd>the position of the learned CLS vector after prepending</dd></div>
+</dl>
+<p class="formula">y = states[:, 0]</p>
+<h2>Code</h2>
+<p>The aggregation itself is one slice. The encoder flag is what makes that slice meaningful.</p>
+<pre><code>encoder = TransformerEncoder(embed_dim=64, num_heads=4, num_layers=2, prepend_cls=True)
+states = encoder(vectors, mask=mask)
+summary = CLSTokenSelection()(states)</code></pre>
+<p class="callout">The MNIST and BBC Transformer experiments in the comparison notebooks use mean pooling, not a CLS token.</p>

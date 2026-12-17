@@ -1,0 +1,53 @@
+---
+layout: lesson
+title: MNIST Transformer
+kicker: Experiments
+nav: tutorials
+description: The MNIST Transformer experiment uses patch size 7 and a width-64 encoder.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/04_mnist_transformer.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/04_mnist_transformer.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/experiments/mnist-cnn/
+prev_title: MNIST CNN
+next_url: /tutorials/experiments/mnist-comparison/
+next_title: MNIST comparison
+---
+<p>Each MNIST image becomes 16 patch vectors of width 64. The Transformer has 4 heads, 2 layers, and max_len 16. Mean pooling gathers the 16 states, and a linear head maps 64 features to 10 logits.</p>
+<p>There is no CLS token in this experiment. EPOCHS = 1 is the teaching default so a run can finish. It is not a finished training schedule. This page does not copy scores from a run.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="650" height="150" viewBox="0 0 650 150" role="img" aria-label="MNIST patches go through a Transformer and mean pooling">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">patches</text>
+<text class="sub" x="72" y="90" text-anchor="middle">16 × 64</text>
+<rect class="op" x="174" y="36" width="144" height="78" rx="8"></rect>
+<text class="sym" x="246" y="68" text-anchor="middle">Transformer</text>
+<text class="sub" x="246" y="90" text-anchor="middle">2 layers</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="364" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="420" y="68" text-anchor="middle">mean</text>
+<text class="sub" x="420" y="90" text-anchor="middle">64</text>
+<line class="wire" x1="322" y1="75" x2="356" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="522" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="578" y="68" text-anchor="middle">linear</text>
+<text class="sub" x="578" y="90" text-anchor="middle">10 logits</text>
+<line class="wire" x1="480" y1="75" x2="514" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Positions are added inside the Transformer, not in the patch embedding.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>L</dt><dd>16 patches</dd></div>
+<div><dt>D</dt><dd>64</dd></div>
+</dl>
+<p class="formula">logits = W mean(Transformer(patches)) + b</p>
+<h2>Code</h2>
+<p>Patch size 7 divides 28. A different patch size has to divide 28 as well.</p>
+<pre><code>model = Classifier(
+    PatchEmbedding(image_size=28, patch_size=7, in_channels=1, embed_dim=64),
+    TransformerEncoder(embed_dim=64, num_heads=4, num_layers=2, max_len=16),
+    MeanPooling(),
+    nn.Linear(64, 10),
+)</code></pre>
+<p class="callout">EPOCHS = 1 is the teaching default. Raise it in the notebook for a longer run.</p>

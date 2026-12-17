@@ -1,0 +1,51 @@
+---
+layout: lesson
+title: MLP encoder
+kicker: Feature encoders
+nav: tutorials
+description: MLPEncoder is two linear layers with ReLU.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/02_mlp_encoder.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/02_mlp_encoder.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/encoders/linear-encoder/
+prev_title: Linear encoder
+next_url: /tutorials/encoders/cnn-encoder/
+next_title: CNN encoder
+---
+<p>MLPEncoder is a two-layer map. The first layer goes from D_in to a hidden width. The second goes from that width to D_out. ReLU follows each layer.</p>
+<p>If D_out is omitted, it equals the hidden width. The MNIST MLP experiment uses a hidden width of 128 and then a separate linear head.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="670" height="150" viewBox="0 0 670 150" role="img" aria-label="A vector passes through two linear layers with ReLU">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">x</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, D_in)</text>
+<rect class="op" x="174" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">linear</text>
+<text class="sub" x="230" y="90" text-anchor="middle">hidden</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="332" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="388" y="68" text-anchor="middle">ReLU</text>
+<text class="sub" x="388" y="90" text-anchor="middle">hidden</text>
+<line class="wire" x1="290" y1="75" x2="324" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="490" y="36" width="164" height="78" rx="8"></rect>
+<text class="sym" x="572" y="68" text-anchor="middle">linear + ReLU</text>
+<text class="sub" x="572" y="90" text-anchor="middle">(B, D_out)</text>
+<line class="wire" x1="448" y1="75" x2="482" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Both ReLUs belong to the encoder. The head that follows is a separate module and has no activation.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>hidden</dt><dd>width of the middle vector</dd></div>
+<div><dt>D_out</dt><dd>width after the second ReLU</dd></div>
+</dl>
+<p class="formula">h = ReLU(W2 ReLU(W1 x + b1) + b2)</p>
+<h2>Code</h2>
+<p>The default output width is the hidden width.</p>
+<pre><code>from co3133.models.encoders import MLPEncoder
+
+encoder = MLPEncoder(in_features=784, hidden_dim=128)
+h = encoder(x)   # (B, 128)</code></pre>
+<p class="callout">Do not read these activations as class probabilities.</p>

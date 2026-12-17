@@ -1,0 +1,47 @@
+---
+layout: lesson
+title: MNIST comparison
+kicker: Experiments
+nav: tutorials
+description: The MNIST comparison runs four models with the same split and the same one-epoch default.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/05_mnist_model_comparison.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/05_mnist_model_comparison.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/metrics.py
+prev_url: /tutorials/experiments/mnist-transformer/
+prev_title: MNIST Transformer
+next_url: /tutorials/experiments/bbc-bow-mlp/
+next_title: BBC News bag of words
+---
+<p>The comparison builds the linear model, the MLP, the CNN with 32 channels, and the patch Transformer. All four use CrossEntropyLoss, batch size 128, and Adam at learning rate 0.001.</p>
+<p>Inference time is measured on one validation batch after warmup, and a GPU is synchronized when one is present. The notebook prints the table when you run it. This page does not copy that table.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="530" height="150" viewBox="0 0 530 150" role="img" aria-label="Four MNIST models share one training protocol and the notebook records the metrics">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="134" height="78" rx="8"></rect>
+<text class="sym" x="83" y="68" text-anchor="middle">same split</text>
+<text class="sub" x="83" y="90" text-anchor="middle">MNIST</text>
+<rect class="op" x="196" y="36" width="144" height="78" rx="8"></rect>
+<text class="sym" x="268" y="68" text-anchor="middle">four models</text>
+<text class="sub" x="268" y="90" text-anchor="middle">shared fit</text>
+<line class="wire" x1="154" y1="75" x2="188" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="386" y="36" width="128" height="78" rx="8"></rect>
+<text class="sym" x="450" y="68" text-anchor="middle">metrics</text>
+<text class="sub" x="450" y="90" text-anchor="middle">in the notebook</text>
+<line class="wire" x1="344" y1="75" x2="378" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>EPOCHS = 1 is still the teaching default. The notebook suggests a rerun at 5 epochs before reading a ranking as final.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>protocol</dt><dd>same split, same loss, same optimizer</dd></div>
+<div><dt>table</dt><dd>produced by the notebook, not stored here</dd></div>
+</dl>
+<p class="formula">Compare validation scores only after the same number of epochs.</p>
+<h2>Code</h2>
+<p>The four constructors are the same ones as the single-model experiments.</p>
+<pre><code># linear: Flatten, Identity, Identity, Linear(784, 10)
+# mlp: Flatten, MLPEncoder(784, 128), Identity, Linear(128, 10)
+# cnn: Identity, CNNEncoder(1, 32), GlobalAveragePooling, Linear(32, 10)
+# transformer: PatchEmbedding(28, 7, 1, 64), TransformerEncoder(64), MeanPooling, Linear(64, 10)</code></pre>
+<p class="callout">Do not choose a model from the test set. The test numbers are a final report.</p>

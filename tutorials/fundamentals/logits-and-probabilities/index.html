@@ -1,0 +1,82 @@
+---
+layout: lesson
+title: Logits and probabilities
+nav: tutorials
+description: Logits and probabilities in CO3133. The model returns logits. Sigmoid and softmax turn logits into probabilities only when a number is read or a decision is made.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/04_logits_and_probabilities.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/04_logits_and_probabilities.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/decisions.py
+prev_url: /tutorials/fundamentals/multilabel-classification/
+prev_title: Multi-label classification
+next_url: /tutorials/fundamentals/loss-functions/
+next_title: Loss functions
+---
+<h2>Overview</h2>
+<p>A logit is the real number produced by the fully connected layer, before it is turned into a probability. A probability is bounded. One probability lies in (0, 1). A softmax vector is positive and sums to 1.</p>
+<p>Every head in the course returns logits, not probabilities. Turning logits into probabilities is a separate step, used only when a number is read or a threshold is applied.</p>
+
+<h2>Diagram</h2>
+<h3>One logit</h3>
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg width="620" height="150" viewBox="0 0 620 150" role="img" aria-label="One logit goes through sigmoid and becomes one probability">
+      <defs>
+        <marker id="ah-one" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path>
+        </marker>
+      </defs>
+      <rect class="box" x="16" y="36" width="140" height="78" rx="8"></rect>
+      <text class="sym" x="86" y="70" text-anchor="middle">z</text>
+      <text class="sub" x="86" y="94" text-anchor="middle">one logit</text>
+      <line class="wire" x1="156" y1="75" x2="220" y2="75" marker-end="url(#ah-one)"></line>
+      <rect class="op" x="224" y="36" width="150" height="78" rx="8"></rect>
+      <text class="sym" x="299" y="80" text-anchor="middle">sigmoid</text>
+      <line class="wire" x1="374" y1="75" x2="438" y2="75" marker-end="url(#ah-one)"></line>
+      <rect class="box" x="442" y="36" width="150" height="78" rx="8"></rect>
+      <text class="sym" x="517" y="70" text-anchor="middle">y</text>
+      <text class="sub" x="517" y="94" text-anchor="middle">one probability</text>
+    </svg>
+  </div>
+  <figcaption>Used for binary classification, and for each label in multi-label classification.</figcaption>
+</figure>
+
+<h3>K logits</h3>
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg width="640" height="150" viewBox="0 0 640 150" role="img" aria-label="K logits go through softmax and become a probability vector">
+      <defs>
+        <marker id="ah-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path>
+        </marker>
+      </defs>
+      <rect class="box" x="12" y="36" width="150" height="78" rx="8"></rect>
+      <text class="sym" x="87" y="70" text-anchor="middle">z</text>
+      <text class="sub" x="87" y="94" text-anchor="middle">K logits</text>
+      <line class="wire" x1="162" y1="75" x2="226" y2="75" marker-end="url(#ah-k)"></line>
+      <rect class="op" x="230" y="36" width="150" height="78" rx="8"></rect>
+      <text class="sym" x="305" y="80" text-anchor="middle">softmax</text>
+      <line class="wire" x1="380" y1="75" x2="444" y2="75" marker-end="url(#ah-k)"></line>
+      <rect class="box" x="448" y="36" width="176" height="78" rx="8"></rect>
+      <text class="sym" x="536" y="68" text-anchor="middle">y</text>
+      <text class="sub" x="536" y="92" text-anchor="middle">sums to 1</text>
+    </svg>
+  </div>
+  <figcaption>Used for multi-class classification. Softmax makes the probabilities compete with each other.</figcaption>
+</figure>
+
+<h2>Math</h2>
+<dl class="symbols">
+  <div><dt>z</dt><dd>logit. It may be negative, positive, or very large. It is not yet a probability.</dd></div>
+  <div><dt>σ(z)</dt><dd>1 / (1 + e<sup>−z</sup>). One number in (0, 1).</dd></div>
+  <div><dt>softmax</dt><dd>exp(z<sub>k</sub>) / Σ<sub>j</sub> exp(z<sub>j</sub>). K positive numbers that sum to 1.</dd></div>
+</dl>
+<p>Comparing two logits does not require converting them to probabilities first. The class with the larger logit is also the class with the larger softmax probability. Argmax can therefore run on the logits.</p>
+<p>A threshold of 0.5 on a sigmoid probability is the same as a threshold of 0 on the logit, because σ(0) = 1/2.</p>
+
+<h2>Code</h2>
+<p><code>LinearHead</code> stops at the logit. The two functions below are only for reading probabilities.</p>
+<pre><code>from co3133.evaluation.decisions import sigmoid_probabilities, softmax_probabilities
+
+y_binary = sigmoid_probabilities(logit)    # one probability
+y_class = softmax_probabilities(logits)    # K probabilities, sum to 1</code></pre>
+<p class="callout">Do not pass <code>y_binary</code> or <code>y_class</code> into <code>BCEWithLogitsLoss</code> or <code>CrossEntropyLoss</code>. Those losses take logits.</p>

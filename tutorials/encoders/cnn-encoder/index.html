@@ -1,0 +1,50 @@
+---
+layout: lesson
+title: CNN encoder
+kicker: Feature encoders
+nav: tutorials
+description: CNNEncoder uses two convolutions and two pooling layers.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/03_cnn_encoder.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/03_cnn_encoder.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/encoders/mlp-encoder/
+prev_title: MLP encoder
+next_url: /tutorials/encoders/rnn-encoder/
+next_title: RNN encoder
+---
+<p>CNNEncoder keeps the image on a grid. Each block is a 3×3 convolution with padding 1, a ReLU, and a 2×2 max pool. Two pools divide height and width by 4.</p>
+<p>The first convolution has 32 channels. The second uses out_channels. The class default is 128. The teaching MNIST experiment uses 32, so the map that leaves the encoder is (B, 32, 7, 7).</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="618" height="150" viewBox="0 0 618 150" role="img" aria-label="An image passes through two convolution and pooling blocks and becomes a 7 by 7 map">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">image</text>
+<text class="sub" x="72" y="90" text-anchor="middle">28×28</text>
+<rect class="op" x="174" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">conv 32</text>
+<text class="sub" x="230" y="90" text-anchor="middle">pool</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="332" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="388" y="68" text-anchor="middle">conv C</text>
+<text class="sub" x="388" y="90" text-anchor="middle">pool</text>
+<line class="wire" x1="290" y1="75" x2="324" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="490" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="546" y="68" text-anchor="middle">map</text>
+<text class="sub" x="546" y="90" text-anchor="middle">7×7</text>
+<line class="wire" x1="448" y1="75" x2="482" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Global average pooling, not this encoder, is what reduces the map to a vector.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>C</dt><dd>out_channels of the second convolution</dd></div>
+<div><dt>H/4, W/4</dt><dd>spatial size after two pools. MNIST ends at 7×7.</dd></div>
+</dl>
+<p class="formula">output shape = (B, C, H/4, W/4)</p>
+<h2>Code</h2>
+<p>The adapter in front of this encoder is identity. Flattening first would remove the grid the convolutions need.</p>
+<pre><code>from co3133.models.encoders import CNNEncoder
+
+maps = CNNEncoder(in_channels=1, out_channels=32)(image)   # (B, 32, 7, 7)</code></pre>
+<p class="callout">out_channels=32 is the teaching setting. The class default, 128, is the wider lecture setting.</p>

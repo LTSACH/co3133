@@ -1,0 +1,48 @@
+---
+layout: lesson
+title: Token embedding
+kicker: Input adapters
+nav: tutorials
+description: TokenEmbedding maps token ids to vectors.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/04_token_embedding.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/04_token_embedding.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py
+prev_url: /tutorials/adapters/patch-embedding/
+prev_title: Patch embedding
+next_url: /tutorials/adapters/time-series-projection/
+next_title: Time-series projection
+---
+<p>Text enters the recurrent and Transformer models as integer token ids, shaped (B, L). TokenEmbedding looks up a vector of width D for each id.</p>
+<p>Index 0 is the pad id in the course vocabulary, and index 1 is the unknown token. The pad row of the embedding is not trained. The mask that says which positions are real is a separate tensor.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="471" height="150" viewBox="0 0 471 150" role="img" aria-label="Token ids become a sequence of vectors">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">ids</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, L)</text>
+<rect class="op" x="174" y="36" width="123" height="78" rx="8"></rect>
+<text class="sym" x="236" y="68" text-anchor="middle">embedding</text>
+<text class="sub" x="236" y="90" text-anchor="middle">lookup</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="343" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="399" y="68" text-anchor="middle">vectors</text>
+<text class="sub" x="399" y="90" text-anchor="middle">(B, L, D)</text>
+<line class="wire" x1="301" y1="75" x2="335" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>The sequence length does not change. Only the last dimension appears.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>L</dt><dd>tokens in the sequence, including padding</dd></div>
+<div><dt>V</dt><dd>vocabulary size, including pad and unknown</dd></div>
+<div><dt>D</dt><dd>embedding width</dd></div>
+</dl>
+<p class="formula">h[b, i] = E[token[b, i]]</p>
+<h2>Code</h2>
+<p>Ids are cast to long if they are not already. The BBC experiments use D = 64.</p>
+<pre><code>from co3133.models.adapters import TokenEmbedding
+
+adapter = TokenEmbedding(vocab_size, embed_dim=64, padding_idx=0)
+vectors = adapter(token_ids)   # (B, L) -&gt; (B, L, 64)</code></pre>
+<p class="callout">Bag-of-words is a different adapter. It counts tokens instead of embedding them.</p>

@@ -1,0 +1,47 @@
+---
+layout: lesson
+title: Mamba encoder
+kicker: Feature encoders
+nav: tutorials
+description: MambaEncoder imports mamba-ssm only when the module is constructed.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/08_mamba_encoder.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/08_mamba_encoder.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/encoders/transformer-encoder/
+prev_title: Transformer encoder
+---
+<p>MambaEncoder is not required for any core tutorial. The class imports mamba-ssm inside its constructor, not at package import, so the rest of the course still loads.</p>
+<p>If the package is missing, constructing the module raises ImportError and names mamba-ssm. The Mamba notebook catches that error and still finishes. There is no substitute dataset and no silent fallback to another encoder.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="477" height="150" viewBox="0 0 477 150" role="img" aria-label="A sequence would pass through a Mamba layer when the optional package is installed">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">sequence</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, L, D)</text>
+<rect class="op" x="175" y="36" width="128" height="78" rx="8"></rect>
+<text class="sym" x="239" y="68" text-anchor="middle">Mamba</text>
+<text class="sub" x="239" y="90" text-anchor="middle">optional import</text>
+<line class="wire" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="349" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="405" y="68" text-anchor="middle">states</text>
+<text class="sub" x="405" y="90" text-anchor="middle">(B, L, D)</text>
+<line class="wire" x1="307" y1="75" x2="341" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>The diagram is the intended path. Without mamba-ssm the constructor stops before this path runs.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>D</dt><dd>d_model, the sequence width</dd></div>
+<div><dt>d_state</dt><dd>defaults to 16 inside the Mamba layer</dd></div>
+</dl>
+<p class="formula">ImportError if mamba-ssm is not installed</p>
+<h2>Code</h2>
+<p>Do not import MambaEncoder from a package init that every notebook executes.</p>
+<pre><code>from co3133.models.encoders import MambaEncoder
+
+try:
+    encoder = MambaEncoder(embed_dim=64)
+except ImportError:
+    encoder = None</code></pre>
+<p class="callout">Install mamba-ssm only in an environment that supports it. The classification tutorials are complete without that install.</p>

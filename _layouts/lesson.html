@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="lesson">
+  <header class="page-intro">
+    <p class="crumb"><a href="{{ '/' | relative_url }}">CO3133</a> · <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a></p>
+    <p class="kicker">{{ page.kicker | default: "Fundamentals" }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.title_vi %}<p class="vi" lang="vi">{{ page.title_vi }}</p>{% endif %}
+  </header>
+  <div class="lesson-body">
+    {{ content }}
+    {% if page.notebook %}
+    <section class="lesson-links">
+      <h2>Notebook and source</h2>
+      <ul>
+        <li><a href="{{ page.notebook }}">View notebook</a></li>
+        <li><a href="{{ page.colab }}">Open in Colab</a></li>
+        <li><a href="{{ page.source }}">View Python source</a></li>
+      </ul>
+    </section>
+    {% endif %}
+    {% if page.prev_url or page.next_url %}
+    <p class="lesson-nav">
+      {% if page.prev_url %}<a href="{{ page.prev_url | relative_url }}">← {{ page.prev_title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next_url %}<a href="{{ page.next_url | relative_url }}">{{ page.next_title }} →</a>{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</article>

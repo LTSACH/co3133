@@ -1,0 +1,44 @@
+---
+layout: lesson
+title: Linear encoder
+kicker: Feature encoders
+nav: tutorials
+description: LinearEncoder is a linear layer followed by ReLU.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/01_linear_encoder.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/01_linear_encoder.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+next_url: /tutorials/encoders/mlp-encoder/
+next_title: MLP encoder
+---
+<p>LinearEncoder maps a vector of width D_in to a vector of width D_out, then applies ReLU. It is the smallest encoder that can change which features are active.</p>
+<p>It is not the classification head. A head comes after aggregation and returns logits. This module returns features.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="512" height="150" viewBox="0 0 512 150" role="img" aria-label="A vector goes through a linear layer and ReLU">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">x</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, D_in)</text>
+<rect class="op" x="174" y="36" width="164" height="78" rx="8"></rect>
+<text class="sym" x="256" y="68" text-anchor="middle">linear + ReLU</text>
+<text class="sub" x="256" y="90" text-anchor="middle">features</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="384" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="440" y="68" text-anchor="middle">h</text>
+<text class="sub" x="440" y="90" text-anchor="middle">(B, D_out)</text>
+<line class="wire" x1="342" y1="75" x2="376" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>ReLU sets negative coordinates to zero. The width may change.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>D_in</dt><dd>width of the incoming vector</dd></div>
+<div><dt>D_out</dt><dd>width of the outgoing vector</dd></div>
+</dl>
+<p class="formula">h = ReLU(Wx + b)</p>
+<h2>Code</h2>
+<p>Mask and lengths are accepted so the module can sit in a Classifier, and they are not used.</p>
+<pre><code>from co3133.models.encoders import LinearEncoder
+
+h = LinearEncoder(in_features=784, out_features=128)(x)</code></pre>
+<p class="callout">A linear classifier uses nn.Identity here and puts the only linear map in the head.</p>

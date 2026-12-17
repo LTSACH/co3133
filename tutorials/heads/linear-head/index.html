@@ -1,0 +1,46 @@
+---
+layout: lesson
+title: Linear head
+kicker: Classification heads
+nav: tutorials
+description: LinearHead maps features to logits and stops there.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/01_linear_head.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/01_linear_head.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/heads.py
+next_url: /tutorials/heads/binary-head/
+next_title: Binary head
+---
+<p>LinearHead is nn.Linear wrapped in the course calling convention. Binary tasks use one output. Multi-class and multi-label tasks use one logit per class.</p>
+<p>The forward method returns that linear result. It does not apply sigmoid or softmax, and it does not choose a class.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="464" height="150" viewBox="0 0 464 150" role="img" aria-label="Features go through a linear head and come out as logits">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">features</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, D)</text>
+<rect class="op" x="175" y="36" width="115" height="78" rx="8"></rect>
+<text class="sym" x="232" y="68" text-anchor="middle">linear</text>
+<text class="sub" x="232" y="90" text-anchor="middle">no activation</text>
+<line class="wire" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="336" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="392" y="68" text-anchor="middle">logits</text>
+<text class="sub" x="392" y="90" text-anchor="middle">(B, K)</text>
+<line class="wire" x1="294" y1="75" x2="328" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>K is 1 for a binary head and the number of classes or labels otherwise.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>D</dt><dd>feature width</dd></div>
+<div><dt>K</dt><dd>out_features</dd></div>
+</dl>
+<p class="formula">z = W h + b</p>
+<h2>Code</h2>
+<p>mask and lengths are accepted and ignored. A head does not pool.</p>
+<pre><code>from co3133.models.heads import LinearHead
+
+binary = LinearHead(in_features=128, out_features=1)
+multiclass = LinearHead(in_features=128, out_features=10)
+logits = multiclass(features)</code></pre>
+<p class="callout">nn.Linear is the same map. LinearHead is the form that fits Classifier.</p>

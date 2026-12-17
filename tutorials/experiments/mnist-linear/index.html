@@ -1,0 +1,45 @@
+---
+layout: lesson
+title: MNIST linear
+kicker: Experiments
+nav: tutorials
+description: "The MNIST linear experiment: flatten, then one linear layer, trained for one teaching epoch."
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/01_mnist_linear.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/01_mnist_linear.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py
+next_url: /tutorials/experiments/mnist-mlp/
+next_title: MNIST MLP
+---
+<p>The linear MNIST model flattens each image and maps 784 values to 10 logits. The encoder and the aggregation are identity. The loss is cross-entropy. The official test split is not used to choose the weights.</p>
+<p>EPOCHS = 1 is the teaching default so a run can finish. It is not a finished training schedule. This page does not copy scores from a run.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="460" height="150" viewBox="0 0 460 150" role="img" aria-label="MNIST images are flattened and mapped to 10 logits">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">image</text>
+<text class="sub" x="72" y="90" text-anchor="middle">1×28×28</text>
+<rect class="op" x="174" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">flatten</text>
+<text class="sub" x="230" y="90" text-anchor="middle">784</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="332" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="388" y="68" text-anchor="middle">linear</text>
+<text class="sub" x="388" y="90" text-anchor="middle">10 logits</text>
+<line class="wire" x1="290" y1="75" x2="324" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Adam uses learning rate 0.001 and the batch size is 128.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>t</dt><dd>digit index, 0 through 9</dd></div>
+<div><dt>epochs</dt><dd>1 in the published notebook</dd></div>
+</dl>
+<p class="formula">z = W flatten(image) + b</p>
+<h2>Code</h2>
+<p>The validation split is 10 percent of the training images, taken with a seeded generator. The test set stays intact.</p>
+<pre><code>model = Classifier(
+    nn.Flatten(start_dim=1), nn.Identity(), nn.Identity(), nn.Linear(784, 10)
+)
+# criterion = CrossEntropyLoss, EPOCHS = 1, Adam lr = 0.001</code></pre>
+<p class="callout">Raise EPOCHS in the notebook before treating a table as a study of final accuracy.</p>

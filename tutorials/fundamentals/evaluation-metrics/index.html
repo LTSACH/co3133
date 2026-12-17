@@ -1,0 +1,65 @@
+---
+layout: lesson
+title: Evaluation metrics
+nav: tutorials
+description: Evaluation metrics in CO3133. Accuracy, precision, recall, and F1 are computed after logits have been turned into predicted labels.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/06_evaluation_metrics.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/06_evaluation_metrics.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/metrics.py
+prev_url: /tutorials/fundamentals/loss-functions/
+prev_title: Loss functions
+---
+<h2>Overview</h2>
+<p>The loss is for training. A metric is for reading the result after a label has been decided. The metric compares the predicted label with the true label t.</p>
+<p>The threshold in the code is 0.5. It is a teaching threshold. It is not chosen on the test set.</p>
+
+<h2>Diagram</h2>
+<figure class="diagram">
+  <div class="diagram-scroll">
+    <svg width="640" height="230" viewBox="0 0 640 230" role="img" aria-label="Predicted enters the metric. Label t runs across and then straight into the metric.">
+      <defs>
+        <marker id="ah-metric" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path>
+        </marker>
+      </defs>
+      <rect class="box" x="16" y="16" width="160" height="78" rx="8"></rect>
+      <text class="sym" x="96" y="50" text-anchor="middle">predicted</text>
+      <text class="sub" x="96" y="74" text-anchor="middle">decided label</text>
+      <line class="wire" x1="176" y1="55" x2="230" y2="55" marker-end="url(#ah-metric)"></line>
+      <rect class="op" x="234" y="16" width="160" height="78" rx="8"></rect>
+      <text class="sym" x="314" y="60" text-anchor="middle">metric</text>
+      <line class="wire" x1="394" y1="55" x2="448" y2="55" marker-end="url(#ah-metric)"></line>
+      <rect class="box" x="452" y="16" width="168" height="78" rx="8"></rect>
+      <text class="sym" x="536" y="48" text-anchor="middle">score</text>
+      <text class="sub" x="536" y="72" text-anchor="middle">accuracy, F1, …</text>
+      <rect class="box" x="16" y="140" width="120" height="70" rx="8"></rect>
+      <text class="sym" x="76" y="168" text-anchor="middle">t</text>
+      <text class="sub" x="76" y="190" text-anchor="middle">true label</text>
+      <polyline class="wire" points="136,175 314,175 314,98" marker-end="url(#ah-metric)"></polyline>
+    </svg>
+  </div>
+  <figcaption>Predicted comes from the decision maker of the matching task. t runs across and then straight into the metric box.</figcaption>
+</figure>
+
+<h2>Math</h2>
+<p>For the binary task, the positive class is class 1, after the sigmoid threshold. The four cells of the confusion matrix are:</p>
+<dl class="symbols">
+  <div><dt>TP</dt><dd>t = 1 and predicted = 1</dd></div>
+  <div><dt>FP</dt><dd>t = 0 and predicted = 1</dd></div>
+  <div><dt>FN</dt><dd>t = 1 and predicted = 0</dd></div>
+  <div><dt>TN</dt><dd>t = 0 and predicted = 0</dd></div>
+</dl>
+<p class="formula">accuracy = (number of correct samples) / N</p>
+<p class="formula">precision = TP / (TP + FP)</p>
+<p class="formula">recall = TP / (TP + FN)</p>
+<p class="formula">F1 = 2 · precision · recall / (precision + recall)</p>
+<p>If a denominator is 0, the code returns 0 for that score. In the confusion matrix, rows are the true classes and columns are the predicted classes.</p>
+<p>Multi-class and multi-label scores compute precision, recall, and F1 per class, then combine them. <code>macro</code> averages the classes equally. <code>micro</code> pools the counts before dividing. <code>weighted</code> weights each class by how many true samples it has. The default in the code is <code>macro</code>.</p>
+
+<h2>Code</h2>
+<pre><code>from co3133.evaluation.metrics import binary_metrics, multiclass_metrics, multilabel_metrics
+
+binary_metrics(logit, t_binary)          # positive class is class 1, threshold 0.5
+multiclass_metrics(logits, t_class)      # default average: macro
+multilabel_metrics(logits, t_labels)     # a threshold on each label</code></pre>
+<p class="callout">The three functions take logits. Inside, they call the decision maker and only then compare with t. No sample scores are written on this page.</p>

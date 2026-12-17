@@ -1,0 +1,53 @@
+---
+layout: lesson
+title: BBC News Transformer
+kicker: Experiments
+nav: tutorials
+description: The BBC News Transformer uses mean pooling and max length 80.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/09_bbc_news_transformer.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/09_bbc_news_transformer.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/experiments/bbc-gru/
+prev_title: BBC News GRU
+next_url: /tutorials/experiments/bbc-comparison/
+next_title: BBC News comparison
+---
+<p>Tokens are embedded at width 64. TransformerEncoder uses 4 heads, 2 layers, and max_len 80, which matches the loader's max length. Mean pooling skips padding and the head maps 64 features to 5 logits.</p>
+<p>This run does not prepend a CLS token. EPOCHS = 1 is the teaching default so a run can finish. It is not a finished training schedule. This page does not copy scores from a run.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="731" height="150" viewBox="0 0 731 150" role="img" aria-label="BBC tokens go through a Transformer and mean pooling">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">tokens</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, 80)</text>
+<rect class="op" x="174" y="36" width="225" height="78" rx="8"></rect>
+<text class="sym" x="286" y="68" text-anchor="middle">embed + Transformer</text>
+<text class="sub" x="286" y="90" text-anchor="middle">width 64</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" x="445" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="501" y="68" text-anchor="middle">mean</text>
+<text class="sub" x="501" y="90" text-anchor="middle">skip pads</text>
+<line class="wire" x1="403" y1="75" x2="437" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="603" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="659" y="68" text-anchor="middle">logits</text>
+<text class="sub" x="659" y="90" text-anchor="middle">5 classes</text>
+<line class="wire" x1="561" y1="75" x2="595" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>The mask is required so padding does not enter the average.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>max_len</dt><dd>80</dd></div>
+<div><dt>D</dt><dd>64</dd></div>
+</dl>
+<p class="formula">logits = W mean(Transformer(embeddings), mask) + b</p>
+<h2>Code</h2>
+<p>The same seed, split, and vocabulary arguments are used for every BBC model.</p>
+<pre><code>model = Classifier(
+    TokenEmbedding(vocab_size, 64, padding_idx),
+    TransformerEncoder(embed_dim=64, num_heads=4, num_layers=2, max_len=80),
+    MeanPooling(),
+    nn.Linear(64, 5),
+)</code></pre>
+<p class="callout">Mean pooling here uses the original mask. Do not prepend a CLS token unless the mask grows with it.</p>

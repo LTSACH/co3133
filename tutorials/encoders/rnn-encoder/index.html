@@ -1,0 +1,46 @@
+---
+layout: lesson
+title: RNN encoder
+kicker: Feature encoders
+nav: tutorials
+description: RNNEncoder keeps a sequence and uses packed lengths when they are given.
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/04_rnn_encoder.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/04_rnn_encoder.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py
+prev_url: /tutorials/encoders/cnn-encoder/
+prev_title: CNN encoder
+next_url: /tutorials/encoders/lstm-encoder/
+next_title: LSTM encoder
+---
+<p>RNNEncoder reads a sequence (B, L, F) and writes a sequence (B, L, H). It does not pick the last state. Aggregation does that later.</p>
+<p>When lengths are given, or a mask is given so lengths can be summed, the sequence is packed. Lengths are clamped to at least 1 and moved to the CPU, which is what pack_padded_sequence requires.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="528" height="150" viewBox="0 0 528 150" role="img" aria-label="A sequence goes through an RNN and stays a sequence">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">sequence</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, L, F)</text>
+<rect class="op" x="175" y="36" width="179" height="78" rx="8"></rect>
+<text class="sym" x="264" y="68" text-anchor="middle">RNN</text>
+<text class="sub" x="264" y="90" text-anchor="middle">packed if lengths exist</text>
+<line class="wire" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="400" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="456" y="68" text-anchor="middle">states</text>
+<text class="sub" x="456" y="90" text-anchor="middle">(B, L, H)</text>
+<line class="wire" x1="358" y1="75" x2="392" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Padding is not a real step. Packing tells the RNN where each row stops.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>H</dt><dd>hidden size, the width of each output state</dd></div>
+<div><dt>mask</dt><dd>1 is a real token and 0 is padding</dd></div>
+</dl>
+<p class="formula">lengths = mask.sum(dim=1) when lengths are omitted</p>
+<h2>Code</h2>
+<p>num_layers defaults to 1. The module is batch_first.</p>
+<pre><code>from co3133.models.encoders import RNNEncoder
+
+states = RNNEncoder(input_size=64, hidden_size=64)(sequence, mask=mask)</code></pre>
+<p class="callout">The encoder returns every state. LastValidState is a separate aggregation.</p>

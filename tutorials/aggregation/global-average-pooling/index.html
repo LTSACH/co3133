@@ -1,0 +1,45 @@
+---
+layout: lesson
+title: Global average pooling
+kicker: Feature aggregation
+nav: tutorials
+description: GlobalAveragePooling reduces (B, C, H, W) to (B, C).
+notebook: https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/03_global_average_pooling.ipynb
+colab: https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/03_global_average_pooling.ipynb
+source: https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py
+prev_url: /tutorials/aggregation/flatten-aggregation/
+prev_title: Flatten aggregation
+next_url: /tutorials/aggregation/mean-max-pooling/
+next_title: Mean and max pooling
+---
+<p>After the CNN encoder, a MNIST map is (B, C, 7, 7). Global average pooling averages the 7×7 grid and leaves the channels, so the head receives (B, C).</p>
+<p>The teaching CNN uses C = 32, and the head is Linear(32, 10). The module rejects a tensor that is not rank 4.</p>
+<h2>Diagram</h2>
+<figure class="diagram"><div class="diagram-scroll">
+<svg width="460" height="150" viewBox="0 0 460 150" role="img" aria-label="A feature map is averaged over height and width">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
+<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="72" y="68" text-anchor="middle">map</text>
+<text class="sub" x="72" y="90" text-anchor="middle">(B, C, 7, 7)</text>
+<rect class="op" x="174" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="230" y="68" text-anchor="middle">mean</text>
+<text class="sub" x="230" y="90" text-anchor="middle">over H and W</text>
+<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" x="332" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" x="388" y="68" text-anchor="middle">vector</text>
+<text class="sub" x="388" y="90" text-anchor="middle">(B, C)</text>
+<line class="wire" x1="290" y1="75" x2="324" y2="75" marker-end="url(#ah)"></line>
+</svg>
+</div>
+<figcaption>Each channel becomes one number, the mean of that channel's map.</figcaption></figure>
+<h2>Math</h2>
+<dl class="symbols">
+<div><dt>C</dt><dd>channel count, equal to the CNN out_channels</dd></div>
+</dl>
+<p class="formula">y[b, c] = mean over h, w of x[b, c, h, w]</p>
+<h2>Code</h2>
+<p>The average is over the last two dimensions only.</p>
+<pre><code>from co3133.models.aggregation import GlobalAveragePooling
+
+vector = GlobalAveragePooling()(feature_map)   # (B, C, H, W) -&gt; (B, C)</code></pre>
+<p class="callout">This pool is for image maps. Sequence mean pooling is a different class.</p>
