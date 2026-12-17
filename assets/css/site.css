@@ -326,6 +326,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   border: 0;
 }
 .tutorial-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.tutorial-main, .tutorial-panel, .tutorial-body { min-width: 0; }
 .catalog { display: none; }
 .catalog-open, .catalog-close {
   display: inline-block;
@@ -348,10 +349,16 @@ code { font-family: var(--mono); font-size: 0.9em; }
   top: 4.4rem;
   max-height: calc(100vh - 5.4rem);
   overflow: auto;
+  scrollbar-width: thin;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--chip);
   padding: 0.75rem 0.7rem 0.9rem;
+}
+#catalog-toggle:checked ~ .tutorial-layout .catalog::-webkit-scrollbar { width: 8px; }
+#catalog-toggle:checked ~ .tutorial-layout .catalog::-webkit-scrollbar-thumb {
+  background: #c5ced8;
+  border-radius: 4px;
 }
 #catalog-toggle:checked ~ .tutorial-layout .catalog-open { display: none; }
 .catalog-head {
@@ -385,9 +392,9 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .tut-link small { display: block; color: var(--muted); font-size: 0.86rem; }
 .tut-link:hover { background: #fff; }
 .tutorial-panel { display: none; }
-.tutorial-body { max-width: 46rem; }
+.tutorial-body { max-width: min(46rem, 100%); }
 .tutorial-body h2 { margin-top: 1.5rem; }
-.tutorial-body li { overflow-wrap: anywhere; }
+.tutorial-body li, .tutorial-panel .lede { overflow-wrap: anywhere; }
 #tut-fundamentals:checked ~ .tutorial-layout .panel-fundamentals,
 #tut-architecture:checked ~ .tutorial-layout .panel-architecture,
 #tut-adapters:checked ~ .tutorial-layout .panel-adapters,
@@ -429,7 +436,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
   #catalog-toggle:checked ~ .tutorial-layout { grid-template-columns: 1fr; }
   #catalog-toggle:checked ~ .tutorial-layout .catalog {
     position: static;
-    max-height: 18rem;
+    max-height: none;
+    overflow: visible;
   }
 }
 
