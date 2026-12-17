@@ -492,9 +492,9 @@ code { font-family: var(--mono); font-size: 0.9em; }
   background: #f7f9fb;
   line-height: 1.5;
 }
-.diagram { margin: 0.4rem 0 1rem; }
-.diagram-scroll { overflow-x: auto; max-width: 100%; padding-bottom: 0.15rem; }
-.diagram svg { display: block; width: auto; max-width: none; height: auto; }
+.diagram { margin: 0.4rem 0 1rem; background: #fff; }
+.diagram-scroll { overflow-x: auto; max-width: 100%; padding-bottom: 0.15rem; background: #fff; }
+.diagram svg { display: block; width: 100%; height: auto; background: #fff; }
 .diagram .box { fill: #fff; stroke: #10233f; stroke-width: 1.5; }
 .diagram .op { fill: #f4f7fb; stroke: #0f4c81; stroke-width: 1.5; }
 .diagram .sym { fill: #10233f; font-family: Georgia, Palatino, serif; font-size: 18px; }

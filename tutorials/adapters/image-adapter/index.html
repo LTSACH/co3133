@@ -16,19 +16,19 @@ next_title: Patch embedding
 <p>For a grayscale MNIST image, C=1, H=28, and W=28, so the vector length is 784. A CNN does not use this adapter. The CNN keeps the image grid.</p>
 <h2>Diagram</h2>
 <figure class="diagram"><div class="diagram-scroll">
-<svg width="469" height="150" viewBox="0 0 469 150" role="img" aria-label="An image is flattened into a vector">
+<svg width="469" height="150" viewBox="0 0 469 150" role="img" aria-label="An image is flattened into a vector" style="background:#ffffff">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
-<rect class="box" x="16" y="36" width="112" height="78" rx="8"></rect>
-<text class="sym" x="72" y="68" text-anchor="middle">image</text>
-<text class="sub" x="72" y="90" text-anchor="middle">(B, C, H, W)</text>
-<rect class="op" x="174" y="36" width="121" height="78" rx="8"></rect>
-<text class="sym" x="234" y="68" text-anchor="middle">flatten</text>
-<text class="sub" x="234" y="90" text-anchor="middle">start at dim 1</text>
-<line class="wire" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
-<rect class="box" x="341" y="36" width="112" height="78" rx="8"></rect>
-<text class="sym" x="397" y="68" text-anchor="middle">vector</text>
-<text class="sub" x="397" y="90" text-anchor="middle">(B, C·H·W)</text>
-<line class="wire" x1="299" y1="75" x2="333" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" fill="#ffffff" stroke="#10233f" stroke-width="1.5" x="16" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="72" y="68" text-anchor="middle">image</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="72" y="90" text-anchor="middle">(B, C, H, W)</text>
+<rect class="op" fill="#f4f7fb" stroke="#0f4c81" stroke-width="1.5" x="174" y="36" width="121" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="234" y="68" text-anchor="middle">flatten</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="234" y="90" text-anchor="middle">start at dim 1</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="132" y1="75" x2="166" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" fill="#ffffff" stroke="#10233f" stroke-width="1.5" x="341" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="397" y="68" text-anchor="middle">vector</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="397" y="90" text-anchor="middle">(B, C·H·W)</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="299" y1="75" x2="333" y2="75" marker-end="url(#ah)"></line>
 </svg>
 </div>
 <figcaption>The batch axis stays. Only the axes after it are multiplied together.</figcaption></figure>

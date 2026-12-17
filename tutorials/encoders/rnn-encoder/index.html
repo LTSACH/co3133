@@ -16,19 +16,19 @@ next_title: LSTM encoder
 <p>When lengths are given, or a mask is given so lengths can be summed, the sequence is packed. Lengths are clamped to at least 1 and moved to the CPU, which is what pack_padded_sequence requires.</p>
 <h2>Diagram</h2>
 <figure class="diagram"><div class="diagram-scroll">
-<svg width="528" height="150" viewBox="0 0 528 150" role="img" aria-label="A sequence goes through an RNN and stays a sequence">
+<svg width="528" height="150" viewBox="0 0 528 150" role="img" aria-label="A sequence goes through an RNN and stays a sequence" style="background:#ffffff">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
-<rect class="box" x="16" y="36" width="113" height="78" rx="8"></rect>
-<text class="sym" x="72" y="68" text-anchor="middle">sequence</text>
-<text class="sub" x="72" y="90" text-anchor="middle">(B, L, F)</text>
-<rect class="op" x="175" y="36" width="179" height="78" rx="8"></rect>
-<text class="sym" x="264" y="68" text-anchor="middle">RNN</text>
-<text class="sub" x="264" y="90" text-anchor="middle">packed if lengths exist</text>
-<line class="wire" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
-<rect class="box" x="400" y="36" width="112" height="78" rx="8"></rect>
-<text class="sym" x="456" y="68" text-anchor="middle">states</text>
-<text class="sub" x="456" y="90" text-anchor="middle">(B, L, H)</text>
-<line class="wire" x1="358" y1="75" x2="392" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" fill="#ffffff" stroke="#10233f" stroke-width="1.5" x="16" y="36" width="113" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="72" y="68" text-anchor="middle">sequence</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="72" y="90" text-anchor="middle">(B, L, F)</text>
+<rect class="op" fill="#f4f7fb" stroke="#0f4c81" stroke-width="1.5" x="175" y="36" width="179" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="264" y="68" text-anchor="middle">RNN</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="264" y="90" text-anchor="middle">packed if lengths exist</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="133" y1="75" x2="167" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" fill="#ffffff" stroke="#10233f" stroke-width="1.5" x="400" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="456" y="68" text-anchor="middle">states</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="456" y="90" text-anchor="middle">(B, L, H)</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="358" y1="75" x2="392" y2="75" marker-end="url(#ah)"></line>
 </svg>
 </div>
 <figcaption>Padding is not a real step. Packing tells the RNN where each row stops.</figcaption></figure>

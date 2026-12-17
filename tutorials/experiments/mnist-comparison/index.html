@@ -16,19 +16,19 @@ next_title: BBC News bag of words
 <p>Inference time is measured on one validation batch after warmup, and a GPU is synchronized when one is present. The notebook prints the table when you run it. This page does not copy that table.</p>
 <h2>Diagram</h2>
 <figure class="diagram"><div class="diagram-scroll">
-<svg width="530" height="150" viewBox="0 0 530 150" role="img" aria-label="Four MNIST models share one training protocol and the notebook records the metrics">
+<svg width="530" height="150" viewBox="0 0 530 150" role="img" aria-label="Four MNIST models share one training protocol and the notebook records the metrics" style="background:#ffffff">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
-<rect class="box" x="16" y="36" width="134" height="78" rx="8"></rect>
-<text class="sym" x="83" y="68" text-anchor="middle">same split</text>
-<text class="sub" x="83" y="90" text-anchor="middle">MNIST</text>
-<rect class="op" x="196" y="36" width="144" height="78" rx="8"></rect>
-<text class="sym" x="268" y="68" text-anchor="middle">four models</text>
-<text class="sub" x="268" y="90" text-anchor="middle">shared fit</text>
-<line class="wire" x1="154" y1="75" x2="188" y2="75" marker-end="url(#ah)"></line>
-<rect class="op" x="386" y="36" width="128" height="78" rx="8"></rect>
-<text class="sym" x="450" y="68" text-anchor="middle">metrics</text>
-<text class="sub" x="450" y="90" text-anchor="middle">in the notebook</text>
-<line class="wire" x1="344" y1="75" x2="378" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" fill="#ffffff" stroke="#10233f" stroke-width="1.5" x="16" y="36" width="134" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="83" y="68" text-anchor="middle">same split</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="83" y="90" text-anchor="middle">MNIST</text>
+<rect class="op" fill="#f4f7fb" stroke="#0f4c81" stroke-width="1.5" x="196" y="36" width="144" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="268" y="68" text-anchor="middle">four models</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="268" y="90" text-anchor="middle">shared fit</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="154" y1="75" x2="188" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" fill="#f4f7fb" stroke="#0f4c81" stroke-width="1.5" x="386" y="36" width="128" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="450" y="68" text-anchor="middle">metrics</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="450" y="90" text-anchor="middle">in the notebook</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="344" y1="75" x2="378" y2="75" marker-end="url(#ah)"></line>
 </svg>
 </div>
 <figcaption>EPOCHS = 1 is still the teaching default. The notebook suggests a rerun at 5 epochs before reading a ranking as final.</figcaption></figure>

@@ -16,19 +16,19 @@ next_title: MNIST CNN
 <p>EPOCHS = 1 is the teaching default so a run can finish. It is not a finished training schedule. This page does not copy scores from a run.</p>
 <h2>Diagram</h2>
 <figure class="diagram"><div class="diagram-scroll">
-<svg width="488" height="150" viewBox="0 0 488 150" role="img" aria-label="A flattened MNIST image goes through an MLP and a linear head">
+<svg width="488" height="150" viewBox="0 0 488 150" role="img" aria-label="A flattened MNIST image goes through an MLP and a linear head" style="background:#ffffff">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f4c81"></path></marker></defs>
-<rect class="box" x="16" y="36" width="140" height="78" rx="8"></rect>
-<text class="sym" x="86" y="68" text-anchor="middle">image</text>
-<text class="sub" x="86" y="90" text-anchor="middle">784 after flatten</text>
-<rect class="op" x="202" y="36" width="112" height="78" rx="8"></rect>
-<text class="sym" x="258" y="68" text-anchor="middle">MLP</text>
-<text class="sub" x="258" y="90" text-anchor="middle">hidden 128</text>
-<line class="wire" x1="160" y1="75" x2="194" y2="75" marker-end="url(#ah)"></line>
-<rect class="op" x="360" y="36" width="112" height="78" rx="8"></rect>
-<text class="sym" x="416" y="68" text-anchor="middle">linear</text>
-<text class="sub" x="416" y="90" text-anchor="middle">10 logits</text>
-<line class="wire" x1="318" y1="75" x2="352" y2="75" marker-end="url(#ah)"></line>
+<rect class="box" fill="#ffffff" stroke="#10233f" stroke-width="1.5" x="16" y="36" width="140" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="86" y="68" text-anchor="middle">image</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="86" y="90" text-anchor="middle">784 after flatten</text>
+<rect class="op" fill="#f4f7fb" stroke="#0f4c81" stroke-width="1.5" x="202" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="258" y="68" text-anchor="middle">MLP</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="258" y="90" text-anchor="middle">hidden 128</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="160" y1="75" x2="194" y2="75" marker-end="url(#ah)"></line>
+<rect class="op" fill="#f4f7fb" stroke="#0f4c81" stroke-width="1.5" x="360" y="36" width="112" height="78" rx="8"></rect>
+<text class="sym" fill="#10233f" font-family="Georgia, Palatino, serif" font-size="18" x="416" y="68" text-anchor="middle">linear</text>
+<text class="sub" fill="#3e5166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" x="416" y="90" text-anchor="middle">10 logits</text>
+<line class="wire" fill="none" stroke="#0f4c81" stroke-width="2" x1="318" y1="75" x2="352" y2="75" marker-end="url(#ah)"></line>
 </svg>
 </div>
 <figcaption>The loss, the optimizer, and the one-epoch default match the linear experiment.</figcaption></figure>
