@@ -1,0 +1,16 @@
+.DS_Store
+*.tex
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.pt
+*.pth
+*.zip
+.venv/
+_site/
+.jekyll-cache/
+.bundle/
+vendor/

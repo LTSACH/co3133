@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}"{% if page.nav == "home" %} aria-current="page"{% endif %}>CO3133</a>
+    <input class="nav-toggle" id="nav-toggle" type="checkbox">
+    <label class="nav-button" for="nav-toggle">
+      <span class="open-label">Menu</span>
+      <span class="close-label">Close</span>
+    </label>
+    <nav class="site-nav" aria-label="Course">
+      <a href="{{ '/overview/' | relative_url }}"{% if page.nav == "overview" %} aria-current="page"{% endif %}>Overview</a>
+      <a href="{{ '/semesters/' | relative_url }}"{% if page.nav == "semesters" %} aria-current="page"{% endif %}>Semesters</a>
+      <a href="{{ '/tutorials/' | relative_url }}"{% if page.nav == "tutorials" %} aria-current="page"{% endif %}>Tutorials</a>
+      <a class="instructor" href="https://ltsach.github.io/">Instructor <span aria-hidden="true">↗</span><span class="visually-hidden">, personal homepage</span></a>
+    </nav>
+  </div>
+</header>

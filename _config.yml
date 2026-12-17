@@ -1,0 +1,14 @@
+title: CO3133
+description: CO3133 Deep Learning and Its Applications (Học sâu và ứng dụng), taught by Dr. Thanh-Sach Le at Ho Chi Minh City University of Technology.
+url: https://ltsach.github.io
+baseurl: /co3133
+lang: en
+markdown: kramdown
+highlighter: rouge
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .gitignore

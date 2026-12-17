@@ -1,0 +1,23 @@
+{% for chapter in site.data.lectures %}
+<section class="chapter" id="{{ chapter.id }}">
+  <h2><span class="num">{{ chapter.number }}</span> {{ chapter.title }}{% if chapter.syllabus %} <span class="tag">{{ chapter.syllabus }}</span>{% endif %}</h2>
+  {% if chapter.note %}
+    <p class="muted">{{ chapter.note }}</p>
+  {% endif %}
+  <ul class="decks">
+    {% for deck in chapter.decks %}
+      <li>
+        <div>
+          <strong>{{ deck.title }}</strong>
+          {% if deck.meta %}<span class="meta">{{ deck.meta }}</span>{% endif %}
+        </div>
+        <div class="links">
+          {% for link in deck.links %}
+            <a class="btn{% if link.style %} btn-{{ link.style }}{% endif %}" href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

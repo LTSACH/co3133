@@ -1,0 +1,239 @@
+- id: intro
+  number: "01"
+  title: Introduction
+  syllabus: Syllabus ch. 1
+  decks:
+    - title: Deep Learning and Its Applications
+      meta: 102 pages
+      links:
+        - label: PDF
+          url: /files/lectures/01-introduction/DLA_intro.pdf
+
+- id: foundations
+  number: "02"
+  title: Foundations
+  syllabus: Syllabus ch. 2–3
+  decks:
+    - title: "Problem formulation: classification and regression"
+      meta: 16 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/01-ProblemFormulation.pdf
+    - title: "Datasets: samples, splits, and batching"
+      meta: 34 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/02-Datasets.pdf
+    - title: "Regression: the linear model"
+      meta: 22 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/03-RegressionSummary.pdf
+    - title: "Classification: logistic regression"
+      meta: 29 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/04-ClassificationSummary.pdf
+    - title: Loss functions
+      meta: 25 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/05-Losses.pdf
+    - title: Evaluation metrics
+      meta: 22 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/06-Metrics.pdf
+    - title: Model capacity and inductive bias
+      meta: 26 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/07-ModelCapacity.pdf
+    - title: Multilayer perceptron
+      meta: 31 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/08-MLP.pdf
+    - title: Training algorithms
+      meta: 71 pages
+      links:
+        - label: PDF
+          url: /files/lectures/02-foundation/09-TrainingANN.pdf
+
+- id: cnn
+  number: "03"
+  title: Convolutional networks
+  note: Convolution is taught with the foundation and training material. The syllabus does not give it a separate chapter number.
+  decks:
+    - title: Classic and standard convolutions
+      meta: 39 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/01-Conv2d-Overview.pdf
+    - title: Efficient convolutions
+      meta: 29 pages · depthwise, pointwise, separable
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/02-Conv2d-Efficient.pdf
+    - title: Transposed convolution
+      meta: 25 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/03-Conv2d-Transposed.pdf
+    - title: Dilated convolution
+      meta: 26 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/04-Conv2d-Dilated.pdf
+    - title: Normalization
+      meta: 39 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/05-Normalization.pdf
+    - title: Pooling and dropout
+      meta: 40 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/06-Pool-Dropout.pdf
+    - title: Building blocks
+      meta: 40 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/07-CNN-Building-Blocks.pdf
+    - title: Architectures
+      meta: 61 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/08-CNN-Architectures.pdf
+    - title: Data pipeline
+      meta: 50 pages
+      links:
+        - label: PDF
+          url: /files/lectures/03-cnn/09-Augmentation.pdf
+
+- id: rnn
+  number: "04"
+  title: Recurrent networks
+  syllabus: Syllabus ch. 8
+  decks:
+    - title: Sequences, hidden states, and sequence models
+      meta: 42 pages
+      links:
+        - label: PDF
+          url: /files/lectures/04-rnn/RNN-Summary.pdf
+
+- id: transformers
+  number: "05"
+  title: Attention and Transformers
+  syllabus: Syllabus ch. 4
+  decks:
+    - title: Lecture 1 · Attention and the Transformer core
+      meta: 57 pages · slides
+      links:
+        - label: PDF
+          url: /files/lectures/05-transformers/Lecture1-Transformer-Core-slides.pdf
+    - title: Lecture 2 · Families and practice
+      meta: 55 pages · slides
+      links:
+        - label: PDF
+          url: /files/lectures/05-transformers/Lecture2-Families-and-Practice-slides.pdf
+    - title: Lecture notes
+      meta: 17 pages
+      links:
+        - label: Notes
+          style: secondary
+          url: /files/lectures/05-transformers/Transformers-notes.pdf
+
+- id: ssl
+  number: "06"
+  title: Self-supervised learning
+  syllabus: Syllabus ch. 5
+  decks:
+    - title: Self-supervised learning
+      meta: 72 pages · slides
+      links:
+        - label: PDF
+          url: /files/lectures/06-selfsupervised/Lecture-SelfSupervised-slides.pdf
+    - title: Lecture notes
+      meta: 10 pages
+      links:
+        - label: Notes
+          style: secondary
+          url: /files/lectures/06-selfsupervised/SelfSupervised-notes.pdf
+
+- id: segmentation
+  number: "07"
+  title: Segmentation
+  syllabus: Syllabus ch. 6
+  decks:
+    - title: Deep learning for image segmentation
+      meta: 92 pages · UNet, losses, metrics, and data
+      links:
+        - label: EN
+          url: /files/lectures/07-segmentation/Segmentation.ENE.pdf
+        - label: VN
+          style: secondary
+          url: /files/lectures/07-segmentation/Segmentation.VNE.pdf
+
+- id: detection
+  number: "08"
+  title: Object detection
+  syllabus: Syllabus ch. 7
+  decks:
+    - title: Deep learning for object detection
+      meta: 85 pages · YOLOv8 / YOLOv11, losses, metrics, data
+      links:
+        - label: EN
+          url: /files/lectures/08-detection/Detection.ENE.pdf
+        - label: VN
+          style: secondary
+          url: /files/lectures/08-detection/Detection.VNE.pdf
+
+- id: generative
+  number: "09"
+  title: Generative models for images
+  syllabus: Syllabus ch. 9
+  decks:
+    - title: VAE, GAN, and diffusion
+      meta: 58 pages
+      links:
+        - label: EN
+          url: /files/lectures/09-generative/Generative4IM.ENE.pdf
+        - label: VN
+          style: secondary
+          url: /files/lectures/09-generative/Generative4IM.VNE.pdf
+
+- id: llms
+  number: "10"
+  title: Language models
+  syllabus: Syllabus ch. 9
+  decks:
+    - title: Generative models for text
+      meta: 18 pages · tokenization, causal LMs, training, decoding
+      links:
+        - label: PDF
+          url: /files/lectures/10-llms/01-Gen4TXT.ENE.pdf
+    - title: GPT-style decoder stack
+      meta: 20 pages
+      links:
+        - label: PDF
+          url: /files/lectures/10-llms/02-GPTDecArch.ENE.pdf
+    - title: Modern large language models
+      meta: 60 pages · adaptation, quantization, APIs
+      links:
+        - label: PDF
+          url: /files/lectures/10-llms/03-ModernLLMs.ENE.pdf
+
+- id: multimodal
+  number: "11"
+  title: Multimodal and multitask models
+  syllabus: Syllabus ch. 10
+  decks:
+    - title: Fusion, alignment, and vision–language models
+      meta: 94 pages
+      links:
+        - label: EN
+          url: /files/lectures/11-mm/mm.ENE.pdf
+        - label: VN
+          style: secondary
+          url: /files/lectures/11-mm/mm.VNE.pdf
