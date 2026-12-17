@@ -36,7 +36,7 @@ Old addresses forward to the new pages:
 
 Semester 261 is the only offering with issued dates. Those dates come from the handbook revision of 14 September 2026. The site does not invent a week-by-week lecture timetable.
 
-Tutorial pages are added only when a notebook or other tutorial file exists. Until then, the tutorials page says that none are published.
+Classification tutorials link to notebooks in the course code repository. Detection and segmentation remain short samples written on this site.
 
 ## Add a semester
 
@@ -50,4 +50,4 @@ Keep PDFs that students already use under `files/`. Put files that belong only t
 
 ## Add a tutorial
 
-Create `tutorials/<topic>/index.html` with `layout: default` and `nav: tutorials` only after the material exists. Link the notebook, Colab, and source buttons only when those URLs exist. Then link the new page from `tutorials/index.html` and, if it should be featured, from the home page.
+Add an item under `_data/tutorials.yml`. Write `body` in Markdown. The title appears in the left catalog, and the body is the web page in the reading pane. Give the new item an `id`, then add matching `#tut-<id>` rules in `assets/css/site.css` next to the sample rules. Do not link a PDF from a tutorial.

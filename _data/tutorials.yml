@@ -1,0 +1,282 @@
+- id: classification
+  title: Classification
+  open: true
+  items:
+    - id: fundamentals
+      title: Fundamentals
+      title_vi: Nền tảng
+      checked: true
+      lede: "Binary, multi-class, and multi-label decisions, with the loss and the metric that match each one."
+      body: |
+        ## Notebooks
+
+        - **Binary classification**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/01_binary_classification.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/01_binary_classification.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/data/mnist.py)
+        - **Multi-class classification**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/02_multiclass_classification.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/02_multiclass_classification.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py)
+        - **Multi-label classification**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/03_multilabel_classification.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/03_multilabel_classification.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/data/mnist.py)
+        - **Logits and probabilities**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/04_logits_and_probabilities.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/04_logits_and_probabilities.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/decisions.py)
+        - **Loss functions**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/05_loss_functions.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/05_loss_functions.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/training/trainer.py)
+        - **Evaluation metrics**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/06_evaluation_metrics.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/01_fundamentals/06_evaluation_metrics.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/metrics.py)
+    - id: architecture
+      title: Model architecture
+      title_vi: Kiến trúc mô hình
+      lede: "The shared path from an input adapter to logits, including a linear classifier and an MLP."
+      body: |
+        ## Notebooks
+
+        - **Classification architecture**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/01_classification_architecture.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/01_classification_architecture.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py)
+        - **Linear classifier**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/02_linear_classifier.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/02_linear_classifier.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py)
+        - **Composable classifier**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/03_composable_classifier.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/02_model_architecture/03_composable_classifier.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/training/trainer.py)
+    - id: adapters
+      title: Input adapters
+      title_vi: Adapter đầu vào
+      lede: "How a vector, an image, a patch grid, a token sequence, or a time series enters the model."
+      body: |
+        ## Notebooks
+
+        - **Vector adapter**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/01_vector_adapter.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/01_vector_adapter.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py)
+        - **Image adapter**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/02_image_adapter.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/02_image_adapter.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py)
+        - **Patch embedding**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/03_patch_embedding.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/03_patch_embedding.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py)
+        - **Token embedding**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/04_token_embedding.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/04_token_embedding.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py)
+        - **Time-series projection**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/05_time_series_projection.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/03_input_adapters/05_time_series_projection.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py)
+    - id: encoders
+      title: Feature encoders
+      title_vi: Bộ mã hóa đặc trưng
+      lede: "Linear, MLP, CNN, recurrent, and Transformer encoders. Mamba is optional."
+      body: |
+        ## Notebooks
+
+        - **Linear encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/01_linear_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/01_linear_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **MLP encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/02_mlp_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/02_mlp_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **CNN encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/03_cnn_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/03_cnn_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **RNN encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/04_rnn_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/04_rnn_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **LSTM encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/05_lstm_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/05_lstm_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **GRU encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/06_gru_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/06_gru_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **Transformer encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/07_transformer_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/07_transformer_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **Mamba encoder**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/08_mamba_encoder.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/04_feature_encoders/08_mamba_encoder.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+    - id: aggregation
+      title: Feature aggregation
+      title_vi: Gộp đặc trưng
+      lede: "How a map or a sequence becomes the vector the classification head reads."
+      body: |
+        ## Notebooks
+
+        - **Identity**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/01_identity.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/01_identity.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+        - **Flatten**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/02_flatten.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/02_flatten.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+        - **Global average pooling**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/03_global_average_pooling.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/03_global_average_pooling.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+        - **Mean and max pooling**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/04_mean_max_pooling.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/04_mean_max_pooling.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+        - **Last valid state**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/05_last_valid_state.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/05_last_valid_state.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+        - **CLS token**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/06_cls_token.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/06_cls_token.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+        - **Attention pooling**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/07_attention_pooling.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/05_feature_aggregation/07_attention_pooling.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/aggregation.py)
+    - id: heads
+      title: Classification heads
+      title_vi: Đầu phân loại
+      lede: "A head returns logits. The loss and the decision rule stay outside the head."
+      body: |
+        ## Notebooks
+
+        - **Linear head**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/01_linear_head.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/01_linear_head.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/heads.py)
+        - **Binary head**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/02_binary_classification.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/02_binary_classification.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/decisions.py)
+        - **Multi-class head**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/03_multiclass_classification.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/03_multiclass_classification.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/decisions.py)
+        - **Multi-label head**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/04_multilabel_classification.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/06_classification_heads/04_multilabel_classification.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/decisions.py)
+    - id: experiments
+      title: Experiments
+      title_vi: Thí nghiệm
+      lede: "Full MNIST and BBC News runs. Every model uses the shared training loop and the same split."
+      body: |
+        ## Notebooks
+
+        - **MNIST linear**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/01_mnist_linear.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/01_mnist_linear.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/classifier.py)
+        - **MNIST MLP**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/02_mnist_mlp.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/02_mnist_mlp.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **MNIST CNN**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/03_mnist_cnn.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/03_mnist_cnn.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **MNIST Transformer**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/04_mnist_transformer.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/04_mnist_transformer.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **MNIST comparison**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/05_mnist_model_comparison.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/05_mnist_model_comparison.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/metrics.py)
+        - **BBC News bag of words**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/06_bbc_news_bow_mlp.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/06_bbc_news_bow_mlp.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/adapters.py)
+        - **BBC News LSTM**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/07_bbc_news_lstm.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/07_bbc_news_lstm.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **BBC News GRU**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/08_bbc_news_gru.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/08_bbc_news_gru.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **BBC News Transformer**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/09_bbc_news_transformer.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/09_bbc_news_transformer.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/models/encoders.py)
+        - **BBC News comparison**
+          - [View notebook](https://github.com/ltsach/co3133-code/blob/main/samples/classification/07_experiments/10_bbc_news_model_comparison.ipynb)
+          - [Open in Colab](https://colab.research.google.com/github/ltsach/co3133-code/blob/main/samples/classification/07_experiments/10_bbc_news_model_comparison.ipynb)
+          - [View Python source](https://github.com/ltsach/co3133-code/blob/main/src/co3133/evaluation/metrics.py)
+
+        Image classification covers the linear model, the MLP, the CNN, and the Transformer.
+        Text classification covers the bag-of-words MLP, the LSTM, the GRU, and the Transformer.
+        Comparison notebooks measure their tables when you run them. This page does not copy those numbers.
+- id: samples
+  title: Further samples
+  open: false
+  items:
+    - id: detection
+      title: Object detection
+      title_vi: Phát hiện
+      lede: A web tutorial on finding objects in an image and marking each one with a box and a class.
+      body: |
+        ## Aim
+
+        Say which objects should be found, and what one prediction contains besides a class label.
+
+        ## Model
+
+        Name the detector and the parts that propose boxes and assign classes.
+
+        ## Training
+
+        Name the losses for the box and the class, and what a training step changes.
+
+        ## Check the result
+
+        Say how a predicted box is matched to a labeled box, and which metric you report.
+
+        ## Exercises
+
+        Ask for one change, such as a different set of classes or a different input size.
+    - id: segmentation
+      title: Segmentation
+      title_vi: Phân đoạn
+      lede: A web tutorial on labeling every pixel of an image.
+      body: |
+        ## Aim
+
+        Say what each pixel should be labeled as, and what the output map looks like.
+
+        ## Model
+
+        Name the network and how it keeps the output the same size as the input.
+
+        ## Training
+
+        Name the loss on the pixel labels, and what a training step changes.
+
+        ## Check the result
+
+        Compare the predicted map with the labeled map, and say which metric you report.
+
+        ## Exercises
+
+        Ask for one change, such as a different number of labels or a different encoder.
